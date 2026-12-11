@@ -1,0 +1,103 @@
+{
+  "domain": "fab",
+  "fields": {
+    "lot_id": {
+      "type": "id",
+      "description": "Manufacturing lot identifier.",
+      "pattern": "\\bLOT-[A-Z]\\d[A-Z]\\d{2}\\b",
+      "canonical": {
+        "pattern": "([A-Z])(\\d)([A-Z])(\\d{2})",
+        "template": "LOT-{}{}{}{}"
+      },
+      "ner_patterns": [
+        [{"TEXT": "LOT"}, {"TEXT": "-"}, {"TEXT": {"REGEX": "^[A-Za-z]\\d[A-Za-z]\\d{2}$"}}],
+        [{"LOWER": "lot"}, {"TEXT": {"REGEX": "^[A-Za-z]\\d[A-Za-z]\\d{2}$"}}],
+        [{"TEXT": {"REGEX": "^[A-Z]\\d[A-Z]\\d{2}$"}}]
+      ]
+    },
+    "wafer_id": {
+      "type": "id",
+      "description": "Wafer number inside the lot.",
+      "pattern": "\\bWFR-\\d{1,2}\\b",
+      "canonical": {
+        "pattern": "(\\d{1,2})",
+        "pad": 2,
+        "template": "WFR-{}"
+      },
+      "ner_patterns": [
+        [{"TEXT": "WFR"}, {"TEXT": "-"}, {"LIKE_NUM": true}],
+        [{"TEXT": {"REGEX": "^W\\d{1,2}$"}}],
+        [{"LOWER": "wafer"}, {"LIKE_NUM": true}]
+      ]
+    },
+    "step": {
+      "type": "category",
+      "description": "Process step named in the note.",
+      "synonyms": {
+        "lithography": ["litho", "photo", "expose", "exposure"],
+        "etch": ["etching", "etched"],
+        "deposition": ["deposit", "deposited", "cvd"],
+        "cmp": ["polish", "planarize", "planarization"],
+        "implant": ["implantation", "implanted"],
+        "inspect": ["inspection", "review", "scanned"]
+      },
+      "ner_patterns": []
+    },
+    "tool": {
+      "type": "id",
+      "description": "Process tool identifier.",
+      "pattern": "\\b(?:ETCH|LITHO|CMP|CVD|IMP|DEP)-\\d{2}\\b",
+      "canonical": {
+        "pattern": "(ETCH|LITHO|CMP|CVD|IMP|DEP).*?(\\d{1,2})",
+        "pad": 2,
+        "template": "{}-{}"
+      },
+      "ner_patterns": [
+        [{"TEXT": {"REGEX": "^(ETCH|LITHO|CMP|CVD|IMP|DEP)$"}}, {"TEXT": "-"}, {"LIKE_NUM": true}],
+        [{"LOWER": {"IN": ["etch", "litho", "cmp", "cvd", "imp", "dep"]}}, {"LOWER": "tool", "OP": "?"}, {"LIKE_NUM": true}]
+      ]
+    },
+    "chamber": {
+      "type": "id",
+      "description": "Chamber letter on the tool.",
+      "pattern": "\\bCH-[A-D]\\b",
+      "canonical": {
+        "pattern": "([A-D])\\s*$",
+        "template": "CH-{}"
+      },
+      "ner_patterns": [
+        [{"TEXT": "CH"}, {"TEXT": "-"}, {"TEXT": {"REGEX": "^[A-Da-d]$"}}],
+        [{"LOWER": "chamber"}, {"TEXT": {"REGEX": "^[A-Da-d]$"}}],
+        [{"LOWER": "ch"}, {"TEXT": "."}, {"TEXT": {"REGEX": "^[A-Da-d]$"}}]
+      ]
+    },
+    "defect_type": {
+      "type": "category",
+      "description": "Defect pattern observed on the wafer.",
+      "synonyms": {
+        "scratch": ["scratched", "scribe mark", "scribe"],
+        "particle": ["particles", "contamination", "foreign material"],
+        "edge-ring": ["edge ring", "ring at the edge", "edge-ring pattern"],
+        "center": ["centre", "center spot", "centre spot"],
+        "donut": ["doughnut", "donut pattern"],
+        "residue": ["resist leftover", "leftover resist", "resist residue"],
+        "edge-loc": ["edge loc", "edge-loc cluster"],
+        "random": ["scattered", "random defects"]
+      },
+      "ner_patterns": []
+    },
+    "action": {
+      "type": "category",
+      "description": "Disposition or corrective action.",
+      "synonyms": {
+        "hold": ["hold lot", "on hold", "held"],
+        "rework": ["re-work", "strip and redo", "reworked"],
+        "scrap": ["scrapped", "scrap the lot"],
+        "monitor": ["watch", "keep watching", "monitored"],
+        "release": ["released", "ship", "shipped"],
+        "clean": ["clean chamber", "chamber clean", "wet clean"]
+      },
+      "ner_patterns": []
+    }
+  }
+}

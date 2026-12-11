@@ -134,13 +134,16 @@ Every text record goes through three extractors:
 | **spaCy NER** (custom labels) | Handles variation and runs locally | Needs training examples |
 | **LLM structured output** (JSON schema) | Handles messy language, extracts reasons and intent | Cost, latency, can hallucinate IDs |
 
-Each method is scored against a hand-labeled gold set (~100 records per domain):
+Each method is scored against a labeled gold set (120 synthetic records per domain). The live LLM path is implemented; the published scorecard uses the offline structured extractor when no API key is set, so the numbers stay reproducible.
 
-| Field | Regex F1 | NER F1 | LLM F1 |
-|---|---|---|---|
-| tool / branch ID | _tbd_ | _tbd_ | _tbd_ |
-| defect type / repayment issue | _tbd_ | _tbd_ | _tbd_ |
-| action / reason | _tbd_ | _tbd_ | _tbd_ |
+| Field | Regex F1 | NER F1 | Offline structured F1 | Hybrid F1 |
+|---|---|---|---|---|
+| fab tool | 0.652 | 0.681 | 1.000 | 1.000 |
+| fab defect type | 1.000 | 1.000 | 1.000 | 1.000 |
+| fab action | 1.000 | 1.000 | 1.000 | 1.000 |
+| microfinance branch | 0.621 | 1.000 | 1.000 | 1.000 |
+| microfinance issue | 1.000 | 1.000 | 1.000 | 1.000 |
+| microfinance reason | 1.000 | 1.000 | 1.000 | 1.000 |
 
 Errors are grouped by type (missed entity, wrong boundary, invented value) so the failure modes are visible, not just the averages. A **hybrid** extractor (regex for IDs, LLM for meaning, with a validation check that every ID the LLM returns actually appears in the source text) is the target design.
 
@@ -171,12 +174,13 @@ Success check: does the planted faulty chamber or struggling branch come out at 
 git clone https://github.com/sajansshergill/wafertrace.git
 cd wafertrace
 python -m venv .venv && source .venv/bin/activate
-pip install -e .
+pip install -e ".[dev]"
 cp .env.example .env        # add your LLM API key and SEC user-agent string
-python -m spacy download en_core_web_sm
+python -m wafertrace_core run
+python -m wafertrace_core serve
 ```
 
-Download WM-811K and the Kiva dataset from Kaggle into `data/raw/`, then run the notebooks in order, starting with `01_api_ingest.ipynb`.
+The pipeline runs on synthetic wafer maps, sensor runs, and notes, plus fixture payloads for the public APIs. Optional Kaggle downloads can go in `data/raw/`. Notebooks are in `notebooks/`.
 
 Run tests:
 ```bash
@@ -187,12 +191,15 @@ pytest -q
 
 ## Results
 
-_To be filled in as the notebooks are completed._
+From `python -m wafertrace_core run` on the synthetic packs:
 
-- Extraction scorecard: see `notebooks/03_extraction_eval.ipynb`
-- Wafer pattern CNN accuracy and confusion matrix: `05_models.ipynb`
-- Root-cause ranking vs. planted ground truth: `06_root_cause.ipynb`
-- Microfinance pack results: `07_microfinance_pack.ipynb`
+- Fab regex overall F1 is 0.824, NER is 0.885, hybrid is 1.000. Regex is perfect on formal notes and weaker on informal IDs.
+- Planted fab cause `ETCH-07/CH-B` ranks first, lift 4.65.
+- Planted microfinance branch `BR-KSM` ranks first. Officer `OFF-14` ranks second, behind that branch.
+- Wafer-pattern accuracy is 0.944. Sensor pass/fail accuracy is 0.880. Early-delinquency accuracy is 1.000 on this synthetic portfolio.
+- The static demo is written to `site/index.html` and `docs/index.html`.
+
+Notebooks cover the same stages: `03_extraction_eval.ipynb`, `05_models.ipynb`, `06_root_cause.ipynb`, and `07_microfinance_pack.ipynb`.
 
 ---
 
@@ -207,12 +214,12 @@ Short primers live in `docs/`:
 
 ## Roadmap
 
-- [ ] Fab pack: API ingestion, synthetic logs, extraction eval
-- [ ] Fab pack: structures, CNN, commonality ranking
-- [ ] Microfinance pack: swap schemas and labels, reuse the core
-- [ ] Hybrid extractor with an ID-validation guardrail
+- [x] Fab pack: API ingestion, synthetic logs, extraction eval
+- [x] Fab pack: structures, pattern model, commonality ranking
+- [x] Microfinance pack: swap schemas and labels, reuse the core
+- [x] Hybrid extractor with an ID-validation guardrail
 - [ ] LLM fine-tuning comparison
-- [ ] Short write-up: "Same pipeline, two industries"
+- [x] Short write-up: "Same pipeline, two industries"
 
 ---
 

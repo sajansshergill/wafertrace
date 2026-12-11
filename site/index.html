@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>WaferTrace</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #182028;
+      --ink: #e7eef4;
+      --muted: #93a4b3;
+      --line: #2a3844;
+      --accent: #7dcea0;
+      --warn: #f0c36a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header, main, footer { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header { padding-top: 40px; }
+    h1 { font-size: 2.2rem; margin: 0 0 8px; letter-spacing: -0.03em; }
+    h2 { margin-top: 36px; font-size: 1.25rem; }
+    p { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .card strong { display: block; font-size: 1.4rem; color: var(--accent); }
+    .card span { color: var(--muted); font-size: 0.9rem; }
+    .table-wrap { overflow-x: auto; margin: 8px 0 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--panel); }
+    th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; vertical-align: top; white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; }
+    .muted { color: var(--muted); }
+    textarea { width: 100%; min-height: 90px; background: #10171d; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+    button { background: var(--accent); color: #102016; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 650; cursor: pointer; }
+    pre { background: var(--panel); padding: 12px; overflow: auto; border-radius: 8px; }
+    nav a { color: var(--accent); margin-right: 14px; }
+    .ok { color: var(--accent); }
+    .note { color: var(--warn); }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="muted">Extraction, structures, models, and commonality analysis</p>
+    <h1>WaferTrace</h1>
+    <p>One engine for semiconductor yield excursions and microfinance delinquency. The notes, wafer maps, and sensor runs on this page are synthetic, with a planted cause that the ranking is checked against.</p>
+    <nav>
+      <a href="#extract">Extraction</a>
+      <a href="#cause">Root cause</a>
+      <a href="#models">Models</a>
+      <a href="#try">Try a note</a>
+    </nav>
+  </header>
+  <main>
+    <div class="cards">
+      <div class="card"><strong>1</strong><span>Rank of planted ETCH-07/CH-B</span></div>
+      <div class="card"><strong>2</strong><span>Rank of planted officer OFF-14</span></div>
+      <div class="card"><strong>1</strong><span>Rank of planted branch BR-KSM</span></div>
+      <div class="card"><strong>0.944</strong><span>Wafer pattern accuracy</span></div>
+      <div class="card"><strong>1.0</strong><span>Early delinquency accuracy</span></div>
+      <div class="card"><strong>0.88</strong><span>Sensor pass/fail accuracy</span></div>
+    </div>
+
+    <h2 id="extract">Extraction scorecard</h2>
+    <p>F1 by field. Regex expects the written ID form. NER and the offline structured extractor also read informal phrasing. Hybrid keeps a regex ID when the strict pattern hits, and otherwise uses the structured extractor. A live LLM is used only when an API key is configured; this report uses the offline stand-in so the demo stays reproducible.</p>
+    <h3>Fab</h3>
+    <div class='table-wrap'><table><thead><tr><th>field</th><th>regex</th><th>ner</th><th>llm-offline</th><th>hybrid</th></tr></thead><tbody><tr><td>lot_id</td><td>0.652</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>wafer_id</td><td>0.645</td><td>0.688</td><td>1.0</td><td>1.0</td></tr><tr><td>step</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>tool</td><td>0.652</td><td>0.681</td><td>1.0</td><td>1.0</td></tr><tr><td>chamber</td><td>0.646</td><td>0.663</td><td>1.0</td><td>1.0</td></tr><tr><td>defect_type</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>action</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>ALL</td><td>0.824</td><td>0.885</td><td>1.0</td><td>1.0</td></tr></tbody></table></div>
+    <p>Overall F1 by note style: formal: regex 1.0, ner 0.734, llm-offline 1.0, hybrid 1.0; informal: regex 0.593, ner 0.996, llm-offline 1.0, hybrid 1.0</p>
+    <h3>Microfinance</h3>
+    <div class='table-wrap'><table><thead><tr><th>field</th><th>regex</th><th>ner</th><th>llm-offline</th><th>hybrid</th></tr></thead><tbody><tr><td>borrower_id</td><td>0.621</td><td>0.71</td><td>1.0</td><td>1.0</td></tr><tr><td>group_id</td><td>0.608</td><td>0.72</td><td>1.0</td><td>1.0</td></tr><tr><td>branch</td><td>0.621</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>officer</td><td>0.603</td><td>0.725</td><td>1.0</td><td>1.0</td></tr><tr><td>purpose</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>issue</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>reason</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>ALL</td><td>0.794</td><td>0.89</td><td>1.0</td><td>1.0</td></tr></tbody></table></div>
+    <p>Overall F1 by note style: formal: regex 1.0, ner 0.717, llm-offline 1.0, hybrid 1.0; informal: regex 0.552, ner 1.0, llm-offline 1.0, hybrid 1.0</p>
+
+    <h2>Ingest sample</h2>
+    <p>Parsed from fixture payloads shaped like the arXiv Atom feed, SEC EDGAR submissions JSON, and the World Bank indicators API.</p>
+    <div class='table-wrap'><table><thead><tr><th>arxiv_id</th><th>title</th><th>primary_category</th><th>published</th></tr></thead><tbody><tr><td>2401.00001v1</td><td>Wafer map defect pattern recognition for yield learning</td><td>cs.CV</td><td>2024-01-02T00:00:00Z</td></tr><tr><td>2401.00002v1</td><td>Chamber matching for etch yield excursions</td><td>cs.LG</td><td>2024-01-03T00:00:00Z</td></tr></tbody></table></div>
+    <h3>TSMC filings sample</h3>
+    <div class='table-wrap'><table><thead><tr><th>form</th><th>filingDate</th><th>company</th><th>url</th></tr></thead><tbody><tr><td>20-F</td><td>2024-04-18</td><td>Taiwan Semiconductor Manufacturing Co Ltd</td><td>https://www.sec.gov/Archives/edgar/data/1046179/000104617924000001/tsm-20f.htm</td></tr><tr><td>6-K</td><td>2024-03-01</td><td>Taiwan Semiconductor Manufacturing Co Ltd</td><td>https://www.sec.gov/Archives/edgar/data/1046179/000104617924000002/tsm-6k.htm</td></tr><tr><td>4</td><td>2023-11-12</td><td>Taiwan Semiconductor Manufacturing Co Ltd</td><td>https://www.sec.gov/Archives/edgar/data/1046179/000104617923000099/form4.xml</td></tr></tbody></table></div>
+    <h3>Account ownership sample</h3>
+    <div class='table-wrap'><table><thead><tr><th>country</th><th>iso3</th><th>indicator</th><th>year</th><th>value</th></tr></thead><tbody><tr><td>Kenya</td><td>KEN</td><td>FX.OWN.TOTL.ZS</td><td>2021</td><td>79.2</td></tr><tr><td>India</td><td>IND</td><td>FX.OWN.TOTL.ZS</td><td>2021</td><td>77.5</td></tr></tbody></table></div>
+
+    <h2 id="cause">Root cause</h2>
+    <p>Commonality ranks attributes that show up more often among failing lots or late borrowers than the base rate, with a Fisher exact test and Benjamini-Hochberg q-values.</p>
+    <h3>Fab ranking</h3>
+    <p>Planted cause ETCH-07/CH-B rank: <span class="ok">1</span>. Lots: 240. Fail rate: 0.167.</p>
+    <div class='table-wrap'><table><thead><tr><th>attribute</th><th>value</th><th>n_entities</th><th>n_failing</th><th>fail_rate</th><th>base_rate</th><th>lift</th><th>q_value</th></tr></thead><tbody><tr><td>tool_chamber</td><td>ETCH-07/CH-B</td><td>40</td><td>31</td><td>0.775</td><td>0.167</td><td>4.65</td><td>6.388438450434873e-21</td></tr><tr><td>tool</td><td>ETCH-07</td><td>73</td><td>33</td><td>0.452</td><td>0.167</td><td>2.71</td><td>4.124394871202817e-12</td></tr><tr><td>chamber</td><td>CH-B</td><td>204</td><td>39</td><td>0.191</td><td>0.167</td><td>1.15</td><td>0.3144453276342945</td></tr><tr><td>tool_chamber</td><td>DEP-03/CH-C</td><td>30</td><td>10</td><td>0.333</td><td>0.167</td><td>2.0</td><td>0.4086964607617634</td></tr><tr><td>tool</td><td>DEP-03</td><td>115</td><td>25</td><td>0.217</td><td>0.167</td><td>1.3</td><td>0.7944209239024015</td></tr><tr><td>tool_chamber</td><td>CVD-02/CH-A</td><td>15</td><td>5</td><td>0.333</td><td>0.167</td><td>2.0</td><td>1.0</td></tr><tr><td>tool_chamber</td><td>LITHO-02/CH-A</td><td>15</td><td>5</td><td>0.333</td><td>0.167</td><td>2.0</td><td>1.0</td></tr><tr><td>tool_chamber</td><td>DEP-01/CH-A</td><td>16</td><td>5</td><td>0.312</td><td>0.167</td><td>1.88</td><td>1.0</td></tr></tbody></table></div>
+    <h3>Fab hotspots</h3>
+    <div class='table-wrap'><table><thead><tr><th>path</th><th>level</th><th>n</th><th>fail_rate</th></tr></thead><tbody><tr><td>etch/ETCH-07/CH-B</td><td>chamber</td><td>40</td><td>0.775</td></tr><tr><td>etch/ETCH-07</td><td>tool</td><td>73</td><td>0.4520547945205479</td></tr><tr><td>etch/ETCH-05/CH-D</td><td>chamber</td><td>10</td><td>0.2</td></tr><tr><td>etch/ETCH-05</td><td>tool</td><td>27</td><td>0.1111111111111111</td></tr><tr><td>etch/ETCH-01/CH-C</td><td>chamber</td><td>9</td><td>0.1111111111111111</td></tr></tbody></table></div>
+    <h3>Microfinance ranking</h3>
+    <p>Planted officer OFF-14 rank: <span class="ok">2</span>. Planted branch BR-KSM rank: <span class="ok">1</span>. Borrowers: 360. Late rate: 0.183.</p>
+    <div class='table-wrap'><table><thead><tr><th>attribute</th><th>value</th><th>n_entities</th><th>n_failing</th><th>fail_rate</th><th>base_rate</th><th>lift</th><th>q_value</th></tr></thead><tbody><tr><td>branch</td><td>BR-KSM</td><td>60</td><td>36</td><td>0.6</td><td>0.183</td><td>3.27</td><td>1.987625936408951e-14</td></tr><tr><td>officer</td><td>OFF-14</td><td>19</td><td>13</td><td>0.684</td><td>0.183</td><td>3.73</td><td>2.456888418661382e-05</td></tr><tr><td>officer</td><td>OFF-07</td><td>19</td><td>12</td><td>0.632</td><td>0.183</td><td>3.44</td><td>0.00016610858929530693</td></tr><tr><td>officer</td><td>OFF-06</td><td>22</td><td>11</td><td>0.5</td><td>0.183</td><td>2.73</td><td>0.005831062580442786</td></tr><tr><td>group_id</td><td>GRP-08</td><td>18</td><td>7</td><td>0.389</td><td>0.183</td><td>2.12</td><td>0.2926359893883504</td></tr><tr><td>group_id</td><td>GRP-17</td><td>19</td><td>7</td><td>0.368</td><td>0.183</td><td>2.01</td><td>0.33018370018951376</td></tr><tr><td>group_id</td><td>GRP-02</td><td>18</td><td>6</td><td>0.333</td><td>0.183</td><td>1.82</td><td>0.6307623994078774</td></tr><tr><td>group_id</td><td>GRP-06</td><td>21</td><td>6</td><td>0.286</td><td>0.183</td><td>1.56</td><td>1.0</td></tr></tbody></table></div>
+    <h3>Microfinance hotspots</h3>
+    <div class='table-wrap'><table><thead><tr><th>path</th><th>level</th><th>n</th><th>fail_rate</th></tr></thead><tbody><tr><td>portfolio/BR-KSM/OFF-14</td><td>officer</td><td>19</td><td>0.6842105263157895</td></tr><tr><td>portfolio/BR-KSM/OFF-07</td><td>officer</td><td>19</td><td>0.631578947368421</td></tr><tr><td>portfolio/BR-KSM</td><td>branch</td><td>60</td><td>0.6</td></tr><tr><td>portfolio/BR-KSM/OFF-06</td><td>officer</td><td>22</td><td>0.5</td></tr><tr><td>portfolio/BR-ELD/OFF-10</td><td>officer</td><td>33</td><td>0.21212121212121213</td></tr></tbody></table></div>
+
+    <h2 id="models">Models</h2>
+    <div class='table-wrap'><table><thead><tr><th>model</th><th>accuracy</th><th>test_rows</th><th>source</th></tr></thead><tbody><tr><td>wafer-pattern</td><td>0.944</td><td>160</td><td>synthetic WM-811K-style wafer maps</td></tr><tr><td>secom-pass-fail</td><td>0.88</td><td>100</td><td>synthetic SECOM-style sensor runs</td></tr><tr><td>early-delinquency</td><td>1.0</td><td>90</td><td>first three repayment months of the synthetic portfolio</td></tr></tbody></table></div>
+    <p>Edge-ring radial fail profile, center to edge: [0.0, 0.0, 0.037, 0.333, 1.0]</p>
+
+    <h2 id="try">Try a note</h2>
+    <p>This browser demo applies the same formal ID patterns and category phrases used by the regex baseline. Informal notes need the NER or structured extractor in the Python package.</p>
+    <label>Domain
+      <select id="domain">
+        <option value="fab">Fab</option>
+        <option value="microfinance">Microfinance</option>
+      </select>
+    </label>
+    <textarea id="note">LOT-A3F21 WFR-07 step etch tool ETCH-07 CH-B defect edge-ring action hold</textarea>
+    <p><button id="run" type="button">Extract</button></p>
+    <pre id="out">Results appear here.</pre>
+  </main>
+  <footer>
+    <p>WaferTrace · Sajan Shergill · Synthetic demonstration data</p>
+  </footer>
+  <script>
+    const EXAMPLES = {"fab": [{"id": "fab-0000", "style": "informal", "text": "Shift note: lot A2B56, wafer 17, cvd, dep tool 2, chamber D, strip and redo.", "gold": {"lot_id": "LOT-A2B56", "wafer_id": "WFR-17", "step": "deposition", "tool": "DEP-02", "chamber": "CH-D", "defect_type": null, "action": "rework"}, "hybrid": {"lot_id": "LOT-A2B56", "wafer_id": "WFR-17", "step": "deposition", "tool": "DEP-02", "chamber": "CH-D", "defect_type": null, "action": "rework"}}, {"id": "fab-0001", "style": "formal", "text": "LOT-D1C47 WFR-18. step implant. tool IMP-04. CH-A. defect edge-ring. action release.", "gold": {"lot_id": "LOT-D1C47", "wafer_id": "WFR-18", "step": "implant", "tool": "IMP-04", "chamber": "CH-A", "defect_type": "edge-ring", "action": "release"}, "hybrid": {"lot_id": "LOT-D1C47", "wafer_id": "WFR-18", "step": "implant", "tool": "IMP-04", "chamber": "CH-A", "defect_type": "edge-ring", "action": "release"}}, {"id": "fab-0002", "style": "formal", "text": "LOT-A4H97 WFR-25. step deposition. tool DEP-01. CH-A. defect random. action rework.", "gold": {"lot_id": "LOT-A4H97", "wafer_id": "WFR-25", "step": "deposition", "tool": "DEP-01", "chamber": "CH-A", "defect_type": "random", "action": "rework"}, "hybrid": {"lot_id": "LOT-A4H97", "wafer_id": "WFR-25", "step": "deposition", "tool": "DEP-01", "chamber": "CH-A", "defect_type": "random", "action": "rework"}}, {"id": "fab-0003", "style": "formal", "text": "LOT-E9H53 WFR-10. step inspect. tool DEP-03. CH-A. action rework.", "gold": {"lot_id": "LOT-E9H53", "wafer_id": "WFR-10", "step": "inspect", "tool": "DEP-03", "chamber": "CH-A", "defect_type": null, "action": "rework"}, "hybrid": {"lot_id": "LOT-E9H53", "wafer_id": "WFR-10", "step": "inspect", "tool": "DEP-03", "chamber": "CH-A", "defect_type": null, "action": "rework"}}, {"id": "fab-0004", "style": "informal", "text": "Shift note: lot A2F53, wafer 20, etch, etch tool 8, chamber D, contamination, scrapped.", "gold": {"lot_id": "LOT-A2F53", "wafer_id": "WFR-20", "step": "etch", "tool": "ETCH-08", "chamber": "CH-D", "defect_type": "particle", "action": "scrap"}, "hybrid": {"lot_id": "LOT-A2F53", "wafer_id": "WFR-20", "step": "etch", "tool": "ETCH-08", "chamber": "CH-D", "defect_type": "particle", "action": "scrap"}}, {"id": "fab-0005", "style": "informal", "text": "Shift note: lot H6C88, inspection, litho tool 1, edge-ring, monitor.", "gold": {"lot_id": "LOT-H6C88", "wafer_id": null, "step": "inspect", "tool": "LITHO-01", "chamber": null, "defect_type": "edge-ring", "action": "monitor"}, "hybrid": {"lot_id": "LOT-H6C88", "wafer_id": null, "step": "inspect", "tool": "LITHO-01", "chamber": null, "defect_type": "edge-ring", "action": "monitor"}}], "microfinance": [{"id": "mfi-0000", "style": "formal", "text": "Visit: BOR-1890 GRP-24 BR-KSM OFF-07 issue missed-installment reason illness.", "gold": {"borrower_id": "BOR-1890", "group_id": "GRP-24", "branch": "BR-KSM", "officer": "OFF-07", "purpose": null, "issue": "missed-installment", "reason": "illness"}, "hybrid": {"borrower_id": "BOR-1890", "group_id": "GRP-24", "branch": "BR-KSM", "officer": "OFF-07", "purpose": null, "issue": "missed-installment", "reason": "illness"}}, {"id": "mfi-0001", "style": "informal", "text": "Field note: borrower 1129, group 20, branch NKR, officer 13, kiosk.", "gold": {"borrower_id": "BOR-1129", "group_id": "GRP-20", "branch": "BR-NKR", "officer": "OFF-13", "purpose": "retail", "issue": null, "reason": null}, "hybrid": {"borrower_id": "BOR-1129", "group_id": "GRP-20", "branch": "BR-NKR", "officer": "OFF-13", "purpose": "retail", "issue": null, "reason": null}}, {"id": "mfi-0002", "style": "formal", "text": "Visit: BOR-1498 GRP-18 BR-KIS OFF-09 purpose education issue group-default reason illness.", "gold": {"borrower_id": "BOR-1498", "group_id": "GRP-18", "branch": "BR-KIS", "officer": "OFF-09", "purpose": "education", "issue": "group-default", "reason": "illness"}, "hybrid": {"borrower_id": "BOR-1498", "group_id": "GRP-18", "branch": "BR-KIS", "officer": "OFF-09", "purpose": "education", "issue": "group-default", "reason": "illness"}}, {"id": "mfi-0003", "style": "formal", "text": "Visit: BOR-1707 GRP-20 BR-NKR OFF-13 purpose housing issue group-default reason market-shock.", "gold": {"borrower_id": "BOR-1707", "group_id": "GRP-20", "branch": "BR-NKR", "officer": "OFF-13", "purpose": "housing", "issue": "group-default", "reason": "market-shock"}, "hybrid": {"borrower_id": "BOR-1707", "group_id": "GRP-20", "branch": "BR-NKR", "officer": "OFF-13", "purpose": "housing", "issue": "group-default", "reason": "market-shock"}}, {"id": "mfi-0004", "style": "informal", "text": "Field note: borrower 1268, group 13, branch KSM, officer 6, cattle, group default, drought.", "gold": {"borrower_id": "BOR-1268", "group_id": "GRP-13", "branch": "BR-KSM", "officer": "OFF-06", "purpose": "livestock", "issue": "group-default", "reason": "crop-failure"}, "hybrid": {"borrower_id": "BOR-1268", "group_id": "GRP-13", "branch": "BR-KSM", "officer": "OFF-06", "purpose": "livestock", "issue": "group-default", "reason": "crop-failure"}}, {"id": "mfi-0005", "style": "formal", "text": "Visit: BOR-1888 BR-MSA OFF-04 purpose housing issue partial-payment reason crop-failure.", "gold": {"borrower_id": "BOR-1888", "group_id": null, "branch": "BR-MSA", "officer": "OFF-04", "purpose": "housing", "issue": "partial-payment", "reason": "crop-failure"}, "hybrid": {"borrower_id": "BOR-1888", "group_id": null, "branch": "BR-MSA", "officer": "OFF-04", "purpose": "housing", "issue": "partial-payment", "reason": "crop-failure"}}]};
+    const RULES = {
+      fab: {
+        lot_id: /\bLOT-[A-Z]\d[A-Z]\d{2}\b/,
+        wafer_id: /\bWFR-\d{1,2}\b/,
+        tool: /\b(?:ETCH|LITHO|CMP|CVD|IMP|DEP)-\d{2}\b/,
+        chamber: /\bCH-[A-D]\b/,
+        step: ["lithography","etch","deposition","cmp","implant","inspect"],
+        defect_type: ["scratch","particle","edge-ring","center","donut","residue","edge-loc","random"],
+        action: ["hold","rework","scrap","monitor","release","clean"]
+      },
+      microfinance: {
+        borrower_id: /\bBOR-\d{4}\b/,
+        group_id: /\bGRP-\d{2}\b/,
+        branch: /\bBR-[A-Z]{3}\b/,
+        officer: /\bOFF-\d{2}\b/,
+        purpose: ["agriculture","retail","education","housing","livestock"],
+        issue: ["late-payment","missed-installment","group-default","partial-payment","current"],
+        reason: ["cash-flow","illness","market-shock","crop-failure","family-emergency"]
+      }
+    };
+    document.getElementById("run").onclick = () => {
+      const domain = document.getElementById("domain").value;
+      const text = document.getElementById("note").value;
+      const rules = RULES[domain];
+      const out = {};
+      for (const [field, rule] of Object.entries(rules)) {
+        if (rule instanceof RegExp) {
+          const m = text.match(rule);
+          out[field] = m ? m[0] : null;
+        } else {
+          out[field] = rule.find(v => text.toLowerCase().includes(v)) || null;
+        }
+      }
+      document.getElementById("out").textContent = JSON.stringify(out, null, 2);
+    };
+    document.getElementById("domain").onchange = (e) => {
+      const sample = EXAMPLES[e.target.value][0];
+      if (sample) document.getElementById("note").value = sample.text;
+    };
+  </script>
+</body>
+</html>

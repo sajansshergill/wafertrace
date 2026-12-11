@@ -1,0 +1,97 @@
+{
+  "domain": "microfinance",
+  "fields": {
+    "borrower_id": {
+      "type": "id",
+      "description": "Borrower identifier.",
+      "pattern": "\\bBOR-\\d{4}\\b",
+      "canonical": {
+        "pattern": "(\\d{3,5})",
+        "pad": 4,
+        "template": "BOR-{}"
+      },
+      "ner_patterns": [
+        [{"TEXT": "BOR"}, {"TEXT": "-"}, {"LIKE_NUM": true}],
+        [{"LOWER": "borrower"}, {"LIKE_NUM": true}],
+        [{"TEXT": {"REGEX": "^BRW\\d{3,5}$"}}]
+      ]
+    },
+    "group_id": {
+      "type": "id",
+      "description": "Joint-liability lending group.",
+      "pattern": "\\bGRP-\\d{2}\\b",
+      "canonical": {
+        "pattern": "(\\d{1,3})",
+        "pad": 2,
+        "template": "GRP-{}"
+      },
+      "ner_patterns": [
+        [{"TEXT": "GRP"}, {"TEXT": "-"}, {"LIKE_NUM": true}],
+        [{"LOWER": "group"}, {"LIKE_NUM": true}]
+      ]
+    },
+    "branch": {
+      "type": "id",
+      "description": "Branch code.",
+      "pattern": "\\bBR-[A-Z]{3}\\b",
+      "canonical": {
+        "pattern": "([A-Z]{3})\\s*$",
+        "template": "BR-{}"
+      },
+      "ner_patterns": [
+        [{"TEXT": "BR"}, {"TEXT": "-"}, {"TEXT": {"REGEX": "^[A-Za-z]{3}$"}}],
+        [{"LOWER": "branch"}, {"TEXT": {"REGEX": "^[A-Za-z]{3}$"}}]
+      ]
+    },
+    "officer": {
+      "type": "id",
+      "description": "Loan officer identifier.",
+      "pattern": "\\bOFF-\\d{2}\\b",
+      "canonical": {
+        "pattern": "(\\d{1,3})",
+        "pad": 2,
+        "template": "OFF-{}"
+      },
+      "ner_patterns": [
+        [{"TEXT": "OFF"}, {"TEXT": "-"}, {"LIKE_NUM": true}],
+        [{"LOWER": "officer"}, {"LIKE_NUM": true}]
+      ]
+    },
+    "purpose": {
+      "type": "category",
+      "description": "Stated use of the loan.",
+      "synonyms": {
+        "agriculture": ["farm", "farming", "crops", "farm inputs"],
+        "retail": ["shop", "kiosk", "trading", "retail stock"],
+        "education": ["school fees", "tuition", "education"],
+        "housing": ["home repair", "housing", "rent deposit"],
+        "livestock": ["cattle", "goats", "poultry", "livestock feed"]
+      },
+      "ner_patterns": []
+    },
+    "issue": {
+      "type": "category",
+      "description": "Repayment issue observed on the visit.",
+      "synonyms": {
+        "late-payment": ["late payment", "paid late", "days late"],
+        "missed-installment": ["missed installment", "skipped payment", "missed payment"],
+        "group-default": ["group default", "group arrears"],
+        "partial-payment": ["partial payment", "paid part", "part payment"],
+        "current": ["on time", "paid in full", "up to date"]
+      },
+      "ner_patterns": []
+    },
+    "reason": {
+      "type": "category",
+      "description": "Reason given for the repayment issue.",
+      "synonyms": {
+        "cash-flow": ["cash flow", "cashflow", "no cash", "short on cash"],
+        "illness": ["sick", "hospital", "medical bills"],
+        "market-shock": ["market shock", "prices fell", "poor sales"],
+        "crop-failure": ["crop failure", "drought", "harvest failed"],
+        "family-emergency": ["family emergency", "funeral", "family issue"]
+      },
+      "ner_patterns": []
+    }
+  }
+}

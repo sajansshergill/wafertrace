@@ -1,0 +1,1639 @@
+{
+  "project": "WaferTrace",
+  "synthetic": true,
+  "ingest": {
+    "arxiv_total": 2,
+    "arxiv": [
+      {
+        "arxiv_id": "2401.00001v1",
+        "title": "Wafer map defect pattern recognition for yield learning",
+        "published": "2024-01-02T00:00:00Z",
+        "authors": "A. Chen, R. Patel",
+        "categories": "cs.CV, eess.SP",
+        "primary_category": "cs.CV",
+        "summary": "A survey of spatial defect signatures on semiconductor wafers."
+      },
+      {
+        "arxiv_id": "2401.00002v1",
+        "title": "Chamber matching for etch yield excursions",
+        "published": "2024-01-03T00:00:00Z",
+        "authors": "M. Okonkwo",
+        "categories": "cs.LG",
+        "primary_category": "cs.LG",
+        "summary": "Commonality analysis across tool chambers after a yield drop."
+      }
+    ],
+    "edgar": [
+      {
+        "accessionNumber": "0001046179-24-000001",
+        "filingDate": "2024-04-18",
+        "form": "20-F",
+        "primaryDocument": "tsm-20f.htm",
+        "company": "Taiwan Semiconductor Manufacturing Co Ltd",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000001/tsm-20f.htm"
+      },
+      {
+        "accessionNumber": "0001046179-24-000002",
+        "filingDate": "2024-03-01",
+        "form": "6-K",
+        "primaryDocument": "tsm-6k.htm",
+        "company": "Taiwan Semiconductor Manufacturing Co Ltd",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000002/tsm-6k.htm"
+      },
+      {
+        "accessionNumber": "0001046179-23-000099",
+        "filingDate": "2023-11-12",
+        "form": "4",
+        "primaryDocument": "form4.xml",
+        "company": "Taiwan Semiconductor Manufacturing Co Ltd",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617923000099/form4.xml"
+      }
+    ],
+    "worldbank_json": [
+      {
+        "country": "Kenya",
+        "iso3": "KEN",
+        "indicator": "FX.OWN.TOTL.ZS",
+        "year": 2021,
+        "value": 79.2
+      },
+      {
+        "country": "India",
+        "iso3": "IND",
+        "indicator": "FX.OWN.TOTL.ZS",
+        "year": 2021,
+        "value": 77.5
+      }
+    ],
+    "worldbank_xml": [
+      {
+        "country": "Kenya",
+        "iso3": "KEN",
+        "indicator": "FX.OWN.TOTL.ZS",
+        "year": 2021,
+        "value": 79.2
+      },
+      {
+        "country": "India",
+        "iso3": "IND",
+        "indicator": "FX.OWN.TOTL.ZS",
+        "year": 2021,
+        "value": 77.5
+      }
+    ],
+    "worldbank_parsers_agree": true
+  },
+  "extraction": {
+    "fab": {
+      "n": 120,
+      "fields": [
+        "lot_id",
+        "wafer_id",
+        "step",
+        "tool",
+        "chamber",
+        "defect_type",
+        "action"
+      ],
+      "f1": [
+        {
+          "field": "lot_id",
+          "regex": 0.652,
+          "ner": 1.0,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "wafer_id",
+          "regex": 0.645,
+          "ner": 0.688,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "step",
+          "regex": 1.0,
+          "ner": 1.0,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "tool",
+          "regex": 0.652,
+          "ner": 0.681,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "chamber",
+          "regex": 0.646,
+          "ner": 0.663,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "defect_type",
+          "regex": 1.0,
+          "ner": 1.0,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "action",
+          "regex": 1.0,
+          "ner": 1.0,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "ALL",
+          "regex": 0.824,
+          "ner": 0.885,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        }
+      ],
+      "scores": {
+        "regex": [
+          {
+            "field": "lot_id",
+            "tp": 58.0,
+            "missed": 62.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.483,
+            "f1": 0.652
+          },
+          {
+            "field": "wafer_id",
+            "tp": 50.0,
+            "missed": 55.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.476,
+            "f1": 0.645
+          },
+          {
+            "field": "step",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "tool",
+            "tp": 58.0,
+            "missed": 62.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.483,
+            "f1": 0.652
+          },
+          {
+            "field": "chamber",
+            "tp": 52.0,
+            "missed": 57.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.477,
+            "f1": 0.646
+          },
+          {
+            "field": "defect_type",
+            "tp": 110.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "action",
+            "tp": 105.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "ALL",
+            "tp": 553.0,
+            "missed": 236.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.701,
+            "f1": 0.824
+          }
+        ],
+        "ner": [
+          {
+            "field": "lot_id",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "wafer_id",
+            "tp": 55.0,
+            "missed": 50.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.524,
+            "f1": 0.688
+          },
+          {
+            "field": "step",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "tool",
+            "tp": 62.0,
+            "missed": 58.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.517,
+            "f1": 0.681
+          },
+          {
+            "field": "chamber",
+            "tp": 54.0,
+            "missed": 55.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.495,
+            "f1": 0.663
+          },
+          {
+            "field": "defect_type",
+            "tp": 110.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "action",
+            "tp": 105.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "ALL",
+            "tp": 626.0,
+            "missed": 163.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.793,
+            "f1": 0.885
+          }
+        ],
+        "llm-offline": [
+          {
+            "field": "lot_id",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "wafer_id",
+            "tp": 105.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "step",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "tool",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "chamber",
+            "tp": 109.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "defect_type",
+            "tp": 110.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "action",
+            "tp": 105.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "ALL",
+            "tp": 789.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        ],
+        "hybrid": [
+          {
+            "field": "lot_id",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "wafer_id",
+            "tp": 105.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "step",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "tool",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "chamber",
+            "tp": 109.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "defect_type",
+            "tp": 110.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "action",
+            "tp": 105.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "ALL",
+            "tp": 789.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        ]
+      },
+      "f1_by_style": {
+        "formal": {
+          "regex": 1.0,
+          "ner": 0.734,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        "informal": {
+          "regex": 0.593,
+          "ner": 0.996,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        }
+      },
+      "examples": [
+        {
+          "id": "fab-0000",
+          "style": "informal",
+          "text": "Shift note: lot A2B56, wafer 17, cvd, dep tool 2, chamber D, strip and redo.",
+          "gold": {
+            "lot_id": "LOT-A2B56",
+            "wafer_id": "WFR-17",
+            "step": "deposition",
+            "tool": "DEP-02",
+            "chamber": "CH-D",
+            "defect_type": null,
+            "action": "rework"
+          },
+          "hybrid": {
+            "lot_id": "LOT-A2B56",
+            "wafer_id": "WFR-17",
+            "step": "deposition",
+            "tool": "DEP-02",
+            "chamber": "CH-D",
+            "defect_type": null,
+            "action": "rework"
+          }
+        },
+        {
+          "id": "fab-0001",
+          "style": "formal",
+          "text": "LOT-D1C47 WFR-18. step implant. tool IMP-04. CH-A. defect edge-ring. action release.",
+          "gold": {
+            "lot_id": "LOT-D1C47",
+            "wafer_id": "WFR-18",
+            "step": "implant",
+            "tool": "IMP-04",
+            "chamber": "CH-A",
+            "defect_type": "edge-ring",
+            "action": "release"
+          },
+          "hybrid": {
+            "lot_id": "LOT-D1C47",
+            "wafer_id": "WFR-18",
+            "step": "implant",
+            "tool": "IMP-04",
+            "chamber": "CH-A",
+            "defect_type": "edge-ring",
+            "action": "release"
+          }
+        },
+        {
+          "id": "fab-0002",
+          "style": "formal",
+          "text": "LOT-A4H97 WFR-25. step deposition. tool DEP-01. CH-A. defect random. action rework.",
+          "gold": {
+            "lot_id": "LOT-A4H97",
+            "wafer_id": "WFR-25",
+            "step": "deposition",
+            "tool": "DEP-01",
+            "chamber": "CH-A",
+            "defect_type": "random",
+            "action": "rework"
+          },
+          "hybrid": {
+            "lot_id": "LOT-A4H97",
+            "wafer_id": "WFR-25",
+            "step": "deposition",
+            "tool": "DEP-01",
+            "chamber": "CH-A",
+            "defect_type": "random",
+            "action": "rework"
+          }
+        },
+        {
+          "id": "fab-0003",
+          "style": "formal",
+          "text": "LOT-E9H53 WFR-10. step inspect. tool DEP-03. CH-A. action rework.",
+          "gold": {
+            "lot_id": "LOT-E9H53",
+            "wafer_id": "WFR-10",
+            "step": "inspect",
+            "tool": "DEP-03",
+            "chamber": "CH-A",
+            "defect_type": null,
+            "action": "rework"
+          },
+          "hybrid": {
+            "lot_id": "LOT-E9H53",
+            "wafer_id": "WFR-10",
+            "step": "inspect",
+            "tool": "DEP-03",
+            "chamber": "CH-A",
+            "defect_type": null,
+            "action": "rework"
+          }
+        },
+        {
+          "id": "fab-0004",
+          "style": "informal",
+          "text": "Shift note: lot A2F53, wafer 20, etch, etch tool 8, chamber D, contamination, scrapped.",
+          "gold": {
+            "lot_id": "LOT-A2F53",
+            "wafer_id": "WFR-20",
+            "step": "etch",
+            "tool": "ETCH-08",
+            "chamber": "CH-D",
+            "defect_type": "particle",
+            "action": "scrap"
+          },
+          "hybrid": {
+            "lot_id": "LOT-A2F53",
+            "wafer_id": "WFR-20",
+            "step": "etch",
+            "tool": "ETCH-08",
+            "chamber": "CH-D",
+            "defect_type": "particle",
+            "action": "scrap"
+          }
+        },
+        {
+          "id": "fab-0005",
+          "style": "informal",
+          "text": "Shift note: lot H6C88, inspection, litho tool 1, edge-ring, monitor.",
+          "gold": {
+            "lot_id": "LOT-H6C88",
+            "wafer_id": null,
+            "step": "inspect",
+            "tool": "LITHO-01",
+            "chamber": null,
+            "defect_type": "edge-ring",
+            "action": "monitor"
+          },
+          "hybrid": {
+            "lot_id": "LOT-H6C88",
+            "wafer_id": null,
+            "step": "inspect",
+            "tool": "LITHO-01",
+            "chamber": null,
+            "defect_type": "edge-ring",
+            "action": "monitor"
+          }
+        }
+      ]
+    },
+    "microfinance": {
+      "n": 120,
+      "fields": [
+        "borrower_id",
+        "group_id",
+        "branch",
+        "officer",
+        "purpose",
+        "issue",
+        "reason"
+      ],
+      "f1": [
+        {
+          "field": "borrower_id",
+          "regex": 0.621,
+          "ner": 0.71,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "group_id",
+          "regex": 0.608,
+          "ner": 0.72,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "branch",
+          "regex": 0.621,
+          "ner": 1.0,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "officer",
+          "regex": 0.603,
+          "ner": 0.725,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "purpose",
+          "regex": 1.0,
+          "ner": 1.0,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "issue",
+          "regex": 1.0,
+          "ner": 1.0,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "reason",
+          "regex": 1.0,
+          "ner": 1.0,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        {
+          "field": "ALL",
+          "regex": 0.794,
+          "ner": 0.89,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        }
+      ],
+      "scores": {
+        "regex": [
+          {
+            "field": "borrower_id",
+            "tp": 54.0,
+            "missed": 66.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.45,
+            "f1": 0.621
+          },
+          {
+            "field": "group_id",
+            "tp": 45.0,
+            "missed": 58.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.437,
+            "f1": 0.608
+          },
+          {
+            "field": "branch",
+            "tp": 54.0,
+            "missed": 66.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.45,
+            "f1": 0.621
+          },
+          {
+            "field": "officer",
+            "tp": 47.0,
+            "missed": 62.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.431,
+            "f1": 0.603
+          },
+          {
+            "field": "purpose",
+            "tp": 109.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "issue",
+            "tp": 108.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "reason",
+            "tp": 69.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "ALL",
+            "tp": 486.0,
+            "missed": 252.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.659,
+            "f1": 0.794
+          }
+        ],
+        "ner": [
+          {
+            "field": "borrower_id",
+            "tp": 66.0,
+            "missed": 54.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.55,
+            "f1": 0.71
+          },
+          {
+            "field": "group_id",
+            "tp": 58.0,
+            "missed": 45.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.563,
+            "f1": 0.72
+          },
+          {
+            "field": "branch",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "officer",
+            "tp": 62.0,
+            "missed": 47.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.569,
+            "f1": 0.725
+          },
+          {
+            "field": "purpose",
+            "tp": 109.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "issue",
+            "tp": 108.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "reason",
+            "tp": 69.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "ALL",
+            "tp": 592.0,
+            "missed": 146.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 0.802,
+            "f1": 0.89
+          }
+        ],
+        "llm-offline": [
+          {
+            "field": "borrower_id",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "group_id",
+            "tp": 103.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "branch",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "officer",
+            "tp": 109.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "purpose",
+            "tp": 109.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "issue",
+            "tp": 108.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "reason",
+            "tp": 69.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "ALL",
+            "tp": 738.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        ],
+        "hybrid": [
+          {
+            "field": "borrower_id",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "group_id",
+            "tp": 103.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "branch",
+            "tp": 120.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "officer",
+            "tp": 109.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "purpose",
+            "tp": 109.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "issue",
+            "tp": 108.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "reason",
+            "tp": 69.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "field": "ALL",
+            "tp": 738.0,
+            "missed": 0.0,
+            "wrong_value": 0.0,
+            "spurious": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        ]
+      },
+      "f1_by_style": {
+        "formal": {
+          "regex": 1.0,
+          "ner": 0.717,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        },
+        "informal": {
+          "regex": 0.552,
+          "ner": 1.0,
+          "llm-offline": 1.0,
+          "hybrid": 1.0
+        }
+      },
+      "examples": [
+        {
+          "id": "mfi-0000",
+          "style": "formal",
+          "text": "Visit: BOR-1890 GRP-24 BR-KSM OFF-07 issue missed-installment reason illness.",
+          "gold": {
+            "borrower_id": "BOR-1890",
+            "group_id": "GRP-24",
+            "branch": "BR-KSM",
+            "officer": "OFF-07",
+            "purpose": null,
+            "issue": "missed-installment",
+            "reason": "illness"
+          },
+          "hybrid": {
+            "borrower_id": "BOR-1890",
+            "group_id": "GRP-24",
+            "branch": "BR-KSM",
+            "officer": "OFF-07",
+            "purpose": null,
+            "issue": "missed-installment",
+            "reason": "illness"
+          }
+        },
+        {
+          "id": "mfi-0001",
+          "style": "informal",
+          "text": "Field note: borrower 1129, group 20, branch NKR, officer 13, kiosk.",
+          "gold": {
+            "borrower_id": "BOR-1129",
+            "group_id": "GRP-20",
+            "branch": "BR-NKR",
+            "officer": "OFF-13",
+            "purpose": "retail",
+            "issue": null,
+            "reason": null
+          },
+          "hybrid": {
+            "borrower_id": "BOR-1129",
+            "group_id": "GRP-20",
+            "branch": "BR-NKR",
+            "officer": "OFF-13",
+            "purpose": "retail",
+            "issue": null,
+            "reason": null
+          }
+        },
+        {
+          "id": "mfi-0002",
+          "style": "formal",
+          "text": "Visit: BOR-1498 GRP-18 BR-KIS OFF-09 purpose education issue group-default reason illness.",
+          "gold": {
+            "borrower_id": "BOR-1498",
+            "group_id": "GRP-18",
+            "branch": "BR-KIS",
+            "officer": "OFF-09",
+            "purpose": "education",
+            "issue": "group-default",
+            "reason": "illness"
+          },
+          "hybrid": {
+            "borrower_id": "BOR-1498",
+            "group_id": "GRP-18",
+            "branch": "BR-KIS",
+            "officer": "OFF-09",
+            "purpose": "education",
+            "issue": "group-default",
+            "reason": "illness"
+          }
+        },
+        {
+          "id": "mfi-0003",
+          "style": "formal",
+          "text": "Visit: BOR-1707 GRP-20 BR-NKR OFF-13 purpose housing issue group-default reason market-shock.",
+          "gold": {
+            "borrower_id": "BOR-1707",
+            "group_id": "GRP-20",
+            "branch": "BR-NKR",
+            "officer": "OFF-13",
+            "purpose": "housing",
+            "issue": "group-default",
+            "reason": "market-shock"
+          },
+          "hybrid": {
+            "borrower_id": "BOR-1707",
+            "group_id": "GRP-20",
+            "branch": "BR-NKR",
+            "officer": "OFF-13",
+            "purpose": "housing",
+            "issue": "group-default",
+            "reason": "market-shock"
+          }
+        },
+        {
+          "id": "mfi-0004",
+          "style": "informal",
+          "text": "Field note: borrower 1268, group 13, branch KSM, officer 6, cattle, group default, drought.",
+          "gold": {
+            "borrower_id": "BOR-1268",
+            "group_id": "GRP-13",
+            "branch": "BR-KSM",
+            "officer": "OFF-06",
+            "purpose": "livestock",
+            "issue": "group-default",
+            "reason": "crop-failure"
+          },
+          "hybrid": {
+            "borrower_id": "BOR-1268",
+            "group_id": "GRP-13",
+            "branch": "BR-KSM",
+            "officer": "OFF-06",
+            "purpose": "livestock",
+            "issue": "group-default",
+            "reason": "crop-failure"
+          }
+        },
+        {
+          "id": "mfi-0005",
+          "style": "formal",
+          "text": "Visit: BOR-1888 BR-MSA OFF-04 purpose housing issue partial-payment reason crop-failure.",
+          "gold": {
+            "borrower_id": "BOR-1888",
+            "group_id": null,
+            "branch": "BR-MSA",
+            "officer": "OFF-04",
+            "purpose": "housing",
+            "issue": "partial-payment",
+            "reason": "crop-failure"
+          },
+          "hybrid": {
+            "borrower_id": "BOR-1888",
+            "group_id": null,
+            "branch": "BR-MSA",
+            "officer": "OFF-04",
+            "purpose": "housing",
+            "issue": "partial-payment",
+            "reason": "crop-failure"
+          }
+        }
+      ]
+    }
+  },
+  "structures": {
+    "fab_shared_among_sample_failures": [
+      "chamber:CH-B"
+    ],
+    "fab_hotspots": [
+      {
+        "path": "etch/ETCH-07/CH-B",
+        "level": "chamber",
+        "n": 40,
+        "fail_rate": 0.775
+      },
+      {
+        "path": "etch/ETCH-07",
+        "level": "tool",
+        "n": 73,
+        "fail_rate": 0.4520547945205479
+      },
+      {
+        "path": "etch/ETCH-05/CH-D",
+        "level": "chamber",
+        "n": 10,
+        "fail_rate": 0.2
+      },
+      {
+        "path": "etch/ETCH-05",
+        "level": "tool",
+        "n": 27,
+        "fail_rate": 0.1111111111111111
+      },
+      {
+        "path": "etch/ETCH-01/CH-C",
+        "level": "chamber",
+        "n": 9,
+        "fail_rate": 0.1111111111111111
+      }
+    ],
+    "edge_ring_radial_profile": [
+      0.0,
+      0.0,
+      0.037,
+      0.333,
+      1.0
+    ],
+    "microfinance_shared_among_sample_late": [],
+    "microfinance_hotspots": [
+      {
+        "path": "portfolio/BR-KSM/OFF-14",
+        "level": "officer",
+        "n": 19,
+        "fail_rate": 0.6842105263157895
+      },
+      {
+        "path": "portfolio/BR-KSM/OFF-07",
+        "level": "officer",
+        "n": 19,
+        "fail_rate": 0.631578947368421
+      },
+      {
+        "path": "portfolio/BR-KSM",
+        "level": "branch",
+        "n": 60,
+        "fail_rate": 0.6
+      },
+      {
+        "path": "portfolio/BR-KSM/OFF-06",
+        "level": "officer",
+        "n": 22,
+        "fail_rate": 0.5
+      },
+      {
+        "path": "portfolio/BR-ELD/OFF-10",
+        "level": "officer",
+        "n": 33,
+        "fail_rate": 0.21212121212121213
+      }
+    ],
+    "repayment_grid_shape": [
+      360,
+      6
+    ],
+    "sequence_feature_rows": 360,
+    "mean_peer_late_rate": 0.183
+  },
+  "models": {
+    "wafer": {
+      "name": "wafer-pattern",
+      "accuracy": 0.944,
+      "n_train": 480,
+      "n_test": 160,
+      "labels": [
+        "none",
+        "center",
+        "donut",
+        "edge-ring",
+        "scratch",
+        "random",
+        "loc",
+        "edge-loc"
+      ],
+      "confusion": [
+        [
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          28,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          21,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          18,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16
+        ]
+      ],
+      "source": "synthetic WM-811K-style wafer maps"
+    },
+    "secom": {
+      "name": "secom-pass-fail",
+      "accuracy": 0.88,
+      "fail_rate": 0.215,
+      "n_train": 300,
+      "n_test": 100,
+      "source": "synthetic SECOM-style sensor runs"
+    },
+    "delinquency": {
+      "name": "early-delinquency",
+      "accuracy": 1.0,
+      "late_rate": 0.183,
+      "n_train": 270,
+      "n_test": 90,
+      "source": "first three repayment months of the synthetic portfolio"
+    }
+  },
+  "root_cause": {
+    "fab": {
+      "planted": {
+        "attribute": "tool_chamber",
+        "value": "ETCH-07/CH-B"
+      },
+      "hit": {
+        "found": true,
+        "rank": 1,
+        "row": {
+          "attribute": "tool_chamber",
+          "value": "ETCH-07/CH-B",
+          "n_entities": 40,
+          "n_failing": 31,
+          "fail_rate": 0.775,
+          "base_rate": 0.167,
+          "lift": 4.65,
+          "p_value": 5.151966492286188e-23,
+          "q_value": 6.388438450434873e-21
+        }
+      },
+      "ranking": [
+        {
+          "attribute": "tool_chamber",
+          "value": "ETCH-07/CH-B",
+          "n_entities": 40,
+          "n_failing": 31,
+          "fail_rate": 0.775,
+          "base_rate": 0.167,
+          "lift": 4.65,
+          "p_value": 5.151966492286188e-23,
+          "q_value": 6.388438450434873e-21
+        },
+        {
+          "attribute": "tool",
+          "value": "ETCH-07",
+          "n_entities": 73,
+          "n_failing": 33,
+          "fail_rate": 0.452,
+          "base_rate": 0.167,
+          "lift": 2.71,
+          "p_value": 6.652249792262608e-14,
+          "q_value": 4.124394871202817e-12
+        },
+        {
+          "attribute": "chamber",
+          "value": "CH-B",
+          "n_entities": 204,
+          "n_failing": 39,
+          "fail_rate": 0.191,
+          "base_rate": 0.167,
+          "lift": 1.15,
+          "p_value": 0.007607548249216802,
+          "q_value": 0.3144453276342945
+        },
+        {
+          "attribute": "tool_chamber",
+          "value": "DEP-03/CH-C",
+          "n_entities": 30,
+          "n_failing": 10,
+          "fail_rate": 0.333,
+          "base_rate": 0.167,
+          "lift": 2.0,
+          "p_value": 0.013183756798766561,
+          "q_value": 0.4086964607617634
+        },
+        {
+          "attribute": "tool",
+          "value": "DEP-03",
+          "n_entities": 115,
+          "n_failing": 25,
+          "fail_rate": 0.217,
+          "base_rate": 0.167,
+          "lift": 1.3,
+          "p_value": 0.03203310177025812,
+          "q_value": 0.7944209239024015
+        },
+        {
+          "attribute": "tool_chamber",
+          "value": "CVD-02/CH-A",
+          "n_entities": 15,
+          "n_failing": 5,
+          "fail_rate": 0.333,
+          "base_rate": 0.167,
+          "lift": 2.0,
+          "p_value": 0.08304223960271177,
+          "q_value": 1.0
+        },
+        {
+          "attribute": "tool_chamber",
+          "value": "LITHO-02/CH-A",
+          "n_entities": 15,
+          "n_failing": 5,
+          "fail_rate": 0.333,
+          "base_rate": 0.167,
+          "lift": 2.0,
+          "p_value": 0.08304223960271177,
+          "q_value": 1.0
+        },
+        {
+          "attribute": "tool_chamber",
+          "value": "DEP-01/CH-A",
+          "n_entities": 16,
+          "n_failing": 5,
+          "fail_rate": 0.312,
+          "base_rate": 0.167,
+          "lift": 1.88,
+          "p_value": 0.10599825166325665,
+          "q_value": 1.0
+        }
+      ],
+      "lots": 240,
+      "fail_rate": 0.167
+    },
+    "microfinance": {
+      "planted": {
+        "attribute": "officer",
+        "value": "OFF-14"
+      },
+      "hit": {
+        "found": true,
+        "rank": 2,
+        "row": {
+          "attribute": "officer",
+          "value": "OFF-14",
+          "n_entities": 19,
+          "n_failing": 13,
+          "fail_rate": 0.684,
+          "base_rate": 0.183,
+          "lift": 3.73,
+          "p_value": 1.0028115994536253e-06,
+          "q_value": 2.456888418661382e-05
+        }
+      },
+      "branch_hit": {
+        "found": true,
+        "rank": 1,
+        "row": {
+          "attribute": "branch",
+          "value": "BR-KSM",
+          "n_entities": 60,
+          "n_failing": 36,
+          "fail_rate": 0.6,
+          "base_rate": 0.183,
+          "lift": 3.27,
+          "p_value": 4.0563794620590834e-16,
+          "q_value": 1.987625936408951e-14
+        }
+      },
+      "ranking": [
+        {
+          "attribute": "branch",
+          "value": "BR-KSM",
+          "n_entities": 60,
+          "n_failing": 36,
+          "fail_rate": 0.6,
+          "base_rate": 0.183,
+          "lift": 3.27,
+          "p_value": 4.0563794620590834e-16,
+          "q_value": 1.987625936408951e-14
+        },
+        {
+          "attribute": "officer",
+          "value": "OFF-14",
+          "n_entities": 19,
+          "n_failing": 13,
+          "fail_rate": 0.684,
+          "base_rate": 0.183,
+          "lift": 3.73,
+          "p_value": 1.0028115994536253e-06,
+          "q_value": 2.456888418661382e-05
+        },
+        {
+          "attribute": "officer",
+          "value": "OFF-07",
+          "n_entities": 19,
+          "n_failing": 12,
+          "fail_rate": 0.632,
+          "base_rate": 0.183,
+          "lift": 3.44,
+          "p_value": 1.0169913630324915e-05,
+          "q_value": 0.00016610858929530693
+        },
+        {
+          "attribute": "officer",
+          "value": "OFF-06",
+          "n_entities": 22,
+          "n_failing": 11,
+          "fail_rate": 0.5,
+          "base_rate": 0.183,
+          "lift": 2.73,
+          "p_value": 0.0004760051086075744,
+          "q_value": 0.005831062580442786
+        },
+        {
+          "attribute": "group_id",
+          "value": "GRP-08",
+          "n_entities": 18,
+          "n_failing": 7,
+          "fail_rate": 0.389,
+          "base_rate": 0.183,
+          "lift": 2.12,
+          "p_value": 0.029860815243709222,
+          "q_value": 0.2926359893883504
+        },
+        {
+          "attribute": "group_id",
+          "value": "GRP-17",
+          "n_entities": 19,
+          "n_failing": 7,
+          "fail_rate": 0.368,
+          "base_rate": 0.183,
+          "lift": 2.01,
+          "p_value": 0.040430657166062915,
+          "q_value": 0.33018370018951376
+        },
+        {
+          "attribute": "group_id",
+          "value": "GRP-02",
+          "n_entities": 18,
+          "n_failing": 6,
+          "fail_rate": 0.333,
+          "base_rate": 0.183,
+          "lift": 1.82,
+          "p_value": 0.09010891420112534,
+          "q_value": 0.6307623994078774
+        },
+        {
+          "attribute": "group_id",
+          "value": "GRP-06",
+          "n_entities": 21,
+          "n_failing": 6,
+          "fail_rate": 0.286,
+          "base_rate": 0.183,
+          "lift": 1.56,
+          "p_value": 0.16683524457766724,
+          "q_value": 1.0
+        }
+      ],
+      "borrowers": 360,
+      "late_rate": 0.183
+    }
+  }
+}
