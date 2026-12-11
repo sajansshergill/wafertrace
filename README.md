@@ -198,6 +198,7 @@ From `python -m wafertrace_core run` on the synthetic packs:
 - Planted microfinance branch `BR-KSM` ranks first. Officer `OFF-14` ranks second, behind that branch.
 - Wafer-pattern accuracy is 0.944. Sensor pass/fail accuracy is 0.880. Early-delinquency accuracy is 1.000 on this synthetic portfolio.
 - The static demo is written to `site/index.html` and `docs/index.html`.
+- Published demo: https://sajansshergill.github.io/wafertrace/
 
 Notebooks cover the same stages: `03_extraction_eval.ipynb`, `05_models.ipynb`, `06_root_cause.ipynb`, and `07_microfinance_pack.ipynb`.
 
